@@ -1,0 +1,248 @@
+HURSAFLOW - THIRD-PARTY NOTICES
+HursaFlow 0.8.7 Beta | Revised 29 November 2026
+RELEASE REVIEW - package inventory checked; distribution checks pending
+
+HursaFlow uses third-party software components. Copyright, attribution,
+license, notice and source-distribution requirements remain governed by the
+applicable third-party terms, which are not replaced by the HursaFlow EULA.
+
+The paths in this document are relative to the ThirdParty directory of the
+HursaFlow distribution. Optional model and runtime files may be provided
+separately following a user-initiated download. Applicable license notices
+must be available to the recipient as required by their respective terms.
+
+1. FFMPEG - MAIN APPLICATION RUNTIME
+
+Component: FFmpeg n9.0.2, Windows x64 shared-library build
+Upstream: https://ffmpeg.org/
+Source: https://github.com/FFmpeg/FFmpeg (tag n9.0.2)
+
+The recorded build is configured for LGPL version 3 or later, with GPL and
+nonfree configure options disabled. Its recorded options include:
+--enable-shared --disable-static --enable-version3 --disable-gpl
+--disable-nonfree --enable-ffnvcodec --enable-nvenc
+--disable-libopenh264 --disable-liblcevc-dec
+
+Documentation:
+  Runtime/FFmpeg_n9.0.2/licenses/FFmpeg/LICENSE.md
+  Runtime/FFmpeg_n9.0.2/licenses/FFmpeg/COPYING.LGPLv3
+  Runtime/FFmpeg_n9.0.2/FFmpeg_Build_Instructions.md
+  Runtime/FFmpeg_n9.0.2/HursaFlow_FFmpeg_Runtime_Sources_README.md
+  Runtime/FFmpeg_n9.0.2/HursaFlow_FFmpeg_LGPL_External_Override.md
+
+The build includes additional runtime dependencies with their own notices:
+  libgcc_s_seh-1.dll (MSYS2 mingw-w64-ucrt-x86_64-libgcc 16.2.0-7)
+    licenses/libgcc/COPYING3 and COPYING.RUNTIME
+  libstdc++-6.dll (MSYS2 mingw-w64-ucrt-x86_64-libstdc++ 16.2.0-7)
+    licenses/libstdc++/COPYING3 and COPYING.RUNTIME
+  libwinpthread-1.dll (MSYS2 14.0.0.r598.ge3d18511f-1)
+    licenses/libwinpthread/COPYING
+  libz-1.dll (MSYS2; version not confirmed in the final package) - licenses/zlib/LICENSE
+  libbz2-1.dll (MSYS2 1.0.8-4) - licenses/bzip2/LICENSE
+  libiconv-2.dll (MSYS2 1.19.1-1), including libcharset:
+    licenses/libiconv/COPYING,
+    COPYING.LIB, README and libcharset/COPYING.LIB
+
+The relative dependency paths above are under Runtime/FFmpeg_n9.0.2.
+Some FFmpeg code contains work associated with the Independent JPEG Group.
+Corresponding acknowledgements and copyright conditions remain applicable.
+
+Source-material information published by the HursaFlow project:
+https://github.com/HursaFlow/HursaFlow-ThirdParty-Sources
+Recorded FFmpeg source release:
+https://github.com/HursaFlow/HursaFlow-ThirdParty-Sources/releases/tag/ffmpeg-n9.0.2
+Recorded assets: FFmpeg_n9.0.2_Source.zip, FFmpeg_Licenses.zip,
+FFmpeg_Build_Instructions.md. Public access and correspondence to the
+shipped binaries remain to be confirmed.
+
+2. FFMPEG 8.1 - OPTIONAL WHISPER TURBO RUNTIME
+
+FFmpeg 8.1 is a separate shared-library build supporting the optional
+Whisper Turbo Python runtime and PyAV. Its source commit is:
+f1acb0a2666c78d92688f4c3d2803a132f5590f6
+
+The recorded configuration reports LGPL version 2.1 or later, with
+--disable-gpl, --disable-nonfree and --disable-version3.
+
+Documentation:
+  Runtime/Whisper_Turbo/FFmpeg_8.1/FFmpeg_8_1_LICENSE.md
+  Runtime/Whisper_Turbo/FFmpeg_8.1/FFmpeg_8_1_COPYING.LGPLv2.1
+  Runtime/Whisper_Turbo/FFmpeg_8.1/FFmpeg_8_1_COPYING.LGPLv3
+  Runtime/Whisper_Turbo/FFmpeg_8.1/FFmpeg_8_1_config.h
+  Runtime/Whisper_Turbo/FFmpeg_8.1/FFmpeg_8_1_config.mak
+  Runtime/Whisper_Turbo/FFmpeg_8.1/HursaFlow_FFmpeg_8_1_LGPL_Build_and_Distribution.txt
+  Runtime/Whisper_Turbo/Python_Runtime/libwinpthread_COPYING.txt
+
+The earlier build review also recorded --disable-autodetect,
+--disable-libopenh264, --disable-liblcevc-dec, --disable-libx264,
+--disable-libx265, --disable-programs and --disable-doc.
+
+The FFmpeg 8.1 and n9.0.2 builds are not interchangeable. Their source,
+configuration and LGPL obligations must be satisfied separately. The
+presence of an LGPLv3 license text does not imply that FFmpeg 8.1 was
+configured with --enable-version3.
+
+3. OPTIONAL WHISPER TURBO PYTHON COMPONENTS
+
+Components documented in Runtime/Whisper_Turbo include:
+  CPython 3.11.9
+  faster-whisper 1.2.1
+  CTranslate2 4.8.3
+  PyAV 18.1.0
+  ONNX Runtime 1.31.0 and its third-party notices
+  tokenizers 0.23.3
+  NumPy 2.4.6, including bundled subcomponent notices
+  Hugging Face Hub 2.2.0
+  PyYAML 6.0.3
+  tqdm 4.70.1
+  FlatBuffers 25.12.19
+  Additional Python packages and pip-vendored components documented under
+    Runtime/Whisper_Turbo/Libraries
+  Intel OpenMP 2025.3.0 and its third-party program notices
+
+NVIDIA cuDNN 9.10.2 is documented under:
+  Runtime/Whisper_Turbo/NVIDIA_cuDNN_9.10.2/
+The accompanying EULA, notices and acknowledgements apply where its binary
+is redistributed. These NVIDIA documents must be retained unmodified.
+
+4. NEMO SPEECH AND LLAMA RUNTIMES
+
+NeMo CPU 0.2.0 license materials and component-specific notices are located
+under Runtime/NeMo_CPU_0.2.0, including LICENSE.txt, NOTICE.txt,
+THIRD_PARTY_NOTICES.md and the third_party license directory.
+
+Microsoft Visual C++ runtime dependencies of NeMo CPU are subject to
+Microsoft redistribution terms and the applicable REDIST list. The earlier
+review recorded comparison against VS 2022 VC143 Release x64 redistributable
+files (14.38.33130 and 14.44.35112). The actual shipped DLLs and applicable
+notices must be confirmed; debug_nonredist files are not redistributable.
+
+Separate NVIDIA CUDA 12.9 and 13.0 EULAs are retained under
+Runtime/NeMo_CUDA. Their applicability depends on the CUDA components in
+any separately distributed GPU runtime and the relevant NVIDIA terms.
+
+The Llama runtime license documents are under Runtime/Llama:
+  llama.cpp_LICENSE.txt
+  LICENSE-LLVM-OpenMP
+
+If runtimes are distributed separately from the base application, the
+applicable notices must accompany or otherwise be made available with the
+corresponding distribution under the governing license terms.
+
+5. AI MODELS
+
+Parakeet TDT 0.6B V3 - NVIDIA
+  License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+  Models/Parakeet/Parakeet_CC_BY_4.0_LICENSE.txt
+  Models/Parakeet/Parakeet_ATTRIBUTION.txt
+  Source: https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3
+
+Nemotron 3.5 ASR Streaming 0.6B - NVIDIA
+  License identified in the official model repository: OpenMDW-1.1
+  Models/Nemotron/Nemotron_OpenMDW_1.1_LICENSE.txt
+  Models/Nemotron/Nemotron_ATTRIBUTION.txt
+  Source: https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b
+
+Whisper Large V3 Turbo INT8
+  Original model: https://huggingface.co/openai/whisper-large-v3-turbo
+  Original model license recorded in the earlier review: MIT.
+  Matching public CTranslate2 INT8 artifacts identified in that review:
+  https://huggingface.co/Zoont/faster-whisper-large-v3-turbo-int8-ct2
+  https://huggingface.co/mijuanlo/whisper-large-v3-turbo-ct2-int8
+  Previously recorded model.bin SHA-256:
+  7482F978F9493B93B3D0BF68A148A1A62CA02547E8EE981358FF8EF2DE8A9418
+  The config.json, preprocessor_config.json, tokenizer.json and vocabulary.json
+  also matched the Zoont repository in the 17 November review. These matches
+  do not establish the original download route or verify the current hosted
+  archive. The model is intended for separate optional download.
+
+Gemma-based BgGPT models - INSAIT Institute
+  Models:
+    BgGPT-Gemma-3-4B-IT-Q6_K.gguf
+    BgGPT-Gemma-2-9B-IT-v1.0.Q4_K_M.gguf
+  Attribution and distribution notice:
+    Models/Gemma_BgGPT/Gemma_BgGPT_NOTICE.txt
+  Applicable terms and incorporated use restrictions:
+    Models/Gemma_BgGPT/Gemma_Terms_Official.pdf
+    Models/Gemma_BgGPT/Gemma_Prohibited_Use_Policy.pdf
+  Publisher sources:
+    https://huggingface.co/INSAIT-Institute/BgGPT-Gemma-3-4B-IT-GGUF
+    https://huggingface.co/INSAIT-Institute/BgGPT-Gemma-2-9B-IT-v1.0-GGUF
+  Official terms: https://ai.google.dev/gemma/terms
+  The applicable terms and use restrictions must be made available and
+  accepted as required before model download. The model distribution must
+  be accompanied by the required notice and applicable terms. The final
+  download and acceptance flow remains to be verified before public release.
+
+No affiliation, endorsement or partnership with NVIDIA, Google, OpenAI
+or other upstream model publishers is asserted by these attributions.
+
+6. WINDOWS FRAMEWORKS AND AUDIO
+
+The following components are recorded in the project's NuGet dependency
+inventory. Their applicable license and notice files are located under
+Frameworks:
+
+  NAudio 2.3.0 - Frameworks/NAudio/
+  Microsoft WebView2 1.0.3719.77 - Frameworks/WebView2/
+  Microsoft.Graphics.Win2D 1.4.0 - Frameworks/Win2D/
+  Microsoft Windows App SDK 2.4.0 and WinUI 2.3.6 - Frameworks/WindowsAppSDK/
+  Microsoft.WindowsAppSDK.ML 2.1.74 and
+    Microsoft.Windows.AI.MachineLearning 2.1.74 - Frameworks/WindowsAppSDK_ML/
+
+The Win2D source repository contains an MIT license. The separately
+recorded NuGet 1.4.0 metadata refers to a legacy license URL. The precise
+package-specific terms remain subject to release verification.
+
+7. LICENSES AND USER RIGHTS
+
+The full text of a referenced third-party license or notice takes priority
+over a short description in this document. Nothing here restricts rights
+that the applicable open-source license grants. In particular, applicable
+LGPL rights regarding modified libraries and permitted reverse engineering
+for debugging modifications are preserved.
+
+For source code and build information, see the relevant component's
+accompanying instructions and the HursaFlow third-party source publication.
+
+
+8. ADDITIONAL ATTRIBUTIONS AND RELEASE SCOPE
+
+The inspected 0.8.7.0 x64 MSIX file inventory contains the Cinema FFmpeg
+runtime under Runtime/FFmpeg, NeMo CPU under Runtime/NeMoCpu and the
+Whisper helper Runtime/WhisperTurbo/hursaflow_whisper.py (paths relative
+to the application root). No model files or optional runtime binaries
+were listed under the inspected Models and Runtime directories. License documentation for
+optional components may be supplied in the base application before download.
+The presence of a license document does not establish that its binary is
+included in the MSIX. The individual license terms govern each distribution.
+
+The inspected MSIX contains subtitle fonts under Assets/Fonts (relative
+to the application root). The following font families have an accompanying
+OFL.txt file:
+  Almendra
+  Amarante
+  Bad_Script
+  Berkshire_Swash
+  Cairo_Play
+  Caveat
+  Comfortaa
+  Creepster
+  Dancing_Script
+  Eagle_Lake
+  Eater
+  Great_Vibes
+  Henny_Penny
+  Instrument_Serif
+  Julius_Sans_One
+  Lobster
+  Nosifer
+  Playfair_Display
+  Tangerine
+Mountains_of_Christmas has its own LICENSE.txt. Refer to each original
+font-specific license and copyright notice. The file inventory confirms
+the presence of these notices, not their legal sufficiency.
+
+Contact: HursaFlow@outlook.com
+
+END OF THIRD-PARTY NOTICES
